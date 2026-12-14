@@ -484,9 +484,18 @@ fn pick(
 ) -> std::result::Result<Vec<tasks::Pick>, Outcome> {
     let dir = night.join(".picker");
     std::fs::create_dir_all(&dir).map_err(|e| Outcome::Failed(e.to_string()))?;
+    let data = serde_json::to_string_pretty(candidates).unwrap_or_default();
+    std::fs::write(dir.join("CANDIDATES.json"), &data)
+        .map_err(|e| Outcome::Failed(e.to_string()))?;
     let titles: Vec<String> = taken.iter().map(|t| t.title.clone()).collect();
-    let prompt = prompts::pick(candidates, count, &titles, done);
-    let n = std::fs::read_dir(&dir).map(|d| d.count()).unwrap_or(0);
+    let prompt = prompts::pick_from_file("CANDIDATES.json", count, &titles, done);
+    let n = std::fs::read_dir(&dir)
+        .map(|d| {
+            d.filter_map(|e| e.ok())
+                .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("log"))
+                .count()
+        })
+        .unwrap_or(0);
     let log = dir.join(format!("{:02}-{}.log", n + 1, agent.name));
     let deadline = (Local::now() + chrono::Duration::minutes(20)).min(wake);
     let matcher = Matcher::new(&agent.limit_patterns);
