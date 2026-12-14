@@ -107,7 +107,7 @@ const BUILTINS: &[Builtin] = &[
             "--sandbox",
             "--disable-slash-commands",
             "--settings",
-            r#"{"enableTerminalSandbox":true,"toolPermission":"proceed-in-sandbox","permissions":{"deny":["command(git push)","command(gh)","command(npm publish)","command(cargo publish)"]}}"#,
+            r#"{"enableTerminalSandbox":true,"toolPermission":"proceed-in-sandbox","permissions":{"allow":["read_file(*)"],"deny":["command(git push)","command(gh)","command(npm publish)","command(cargo publish)"]}}"#,
         ],
         limits: &[
             r"(?i)(?:quota (?:limit|reached)|out of quota|insufficient quota)",
@@ -141,7 +141,7 @@ const BUILTINS: &[Builtin] = &[
             "--sandbox",
             "--disable-slash-commands",
             "--settings",
-            r#"{"enableTerminalSandbox":true,"toolPermission":"proceed-in-sandbox","permissions":{"deny":["command(git push)","command(gh)","command(npm publish)","command(cargo publish)"]}}"#,
+            r#"{"enableTerminalSandbox":true,"toolPermission":"proceed-in-sandbox","permissions":{"allow":["read_file(*)"],"deny":["command(git push)","command(gh)","command(npm publish)","command(cargo publish)"]}}"#,
         ],
         limits: &[
             r"(?i)(?:quota (?:limit|reached)|out of quota|insufficient quota)",
